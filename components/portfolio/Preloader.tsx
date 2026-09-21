@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 /*
- * The wordmark — "Mandeep", bold, rising out of masks in the site's own
- * headline motion. Nothing else. The page doesn't enter until the word is
- * done, and not before the heavy assets are loaded.
+ * A Namaste welcome, rising out of masks in the site's own headline motion.
+ * The page doesn't enter until the greeting is done and the heavy assets
+ * have loaded.
  */
 
 export default function Preloader() {
@@ -131,11 +131,14 @@ export default function Preloader() {
     <div ref={rootRef} className="preload" aria-label="Loading">
       <div className="preload-stage">
         <h1 className="preload-mark" aria-hidden="true">
-          {"Mandeep".split("").map((char, i) => (
+          {"Namaste".split("").map((char, i) => (
             <span className="preload-char" key={i}>
               <span className="preload-char-inner">{char}</span>
             </span>
           ))}
+          <span className="preload-char preload-emoji">
+            <span className="preload-char-inner">🙏</span>
+          </span>
         </h1>
       </div>
     </div>

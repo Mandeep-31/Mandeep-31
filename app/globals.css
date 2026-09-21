@@ -761,6 +761,16 @@ html.lenis body {
   will-change: transform;
 }
 
+.preload-emoji {
+  margin-left: 0.14em;
+}
+
+.preload-emoji .preload-char-inner {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 0.74em;
+  vertical-align: 0.08em;
+}
+
 /* Scroll is locked while the intro runs */
 html.preload-lock,
 html.preload-lock body {

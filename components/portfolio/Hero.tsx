@@ -7,9 +7,8 @@ import ExpandingVisual from "./ExpandingVisual";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* Kathmandu, like the reference's coordinate bar */
-const COORD_N = "N 27° 42' 51.900\"";
-const COORD_E = "E 85° 19' 14.600\"";
+const LOCATION_AREA = "Budhanilkantha";
+const LOCATION_CITY = "Kathmandu";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -148,9 +147,9 @@ export default function Hero() {
         <ExpandingVisual />
 
         <div className="hero-meta-row">
-          <span>{COORD_N}</span>
+          <span>{LOCATION_AREA}</span>
           <span className="meta-clock">{time || "\u00a0"}</span>
-          <span className="meta-right">{COORD_E}</span>
+          <span className="meta-right">{LOCATION_CITY}</span>
         </div>
       </div>
     </section>

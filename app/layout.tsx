@@ -7,7 +7,6 @@ const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
 });
-
 export const metadata: Metadata = {
   title: "Mandeep Acharya — Aspiring Software Developer",
   description:
