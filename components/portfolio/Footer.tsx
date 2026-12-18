@@ -402,7 +402,21 @@ export default function Footer() {
 
         <div className="footer-meta">
           <span>© 2026 — Mandeep</span>
-          <span className="footer-meta-center">27° 46′ N — 85° 22′ E</span>
+          <nav className="footer-links" aria-label="Professional links">
+            <a href="https://github.com/Mandeep-31" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/search/results/people/?keywords=Mandeep%20Acharya"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a href="/mandeep-cv.pdf" target="_blank" rel="noopener noreferrer">
+              CV
+            </a>
+          </nav>
           <button className="footer-top" type="button" onClick={scrollToTop}>
             Back to top ↑
           </button>

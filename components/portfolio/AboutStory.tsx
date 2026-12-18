@@ -388,6 +388,22 @@ export default function AboutStory() {
           writing <em>itself</em>.
         </h2>
 
+        <nav className="about-profile-links" aria-label="Professional profiles and CV">
+          <a href="https://github.com/Mandeep-31" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/search/results/people/?keywords=Mandeep%20Acharya"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="/mandeep-cv.pdf" target="_blank" rel="noopener noreferrer">
+            Curriculum vitae <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
         <Link className="about-back" href="/">
           ( Back to the work )
         </Link>
