@@ -392,7 +392,7 @@ export default function Footer() {
           </h2>
 
           <Link className="footer-mail" href="/contact">
-            mandeepac31@gmail.com <span aria-hidden="true">↗</span>
+            hello@mandeepacharya.com.np <span aria-hidden="true">↗</span>
           </Link>
         </div>
 

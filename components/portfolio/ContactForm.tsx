@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser";
 
-const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
-const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+
+const WORKER_URL =  "https://portfolio-contact.mandeepac31.workers.dev";
+// const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+// const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
+// const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 const WEBSITE_NAME = "Mandeep Acharya Website";
 
 /*
@@ -15,24 +17,24 @@ const WEBSITE_NAME = "Mandeep Acharya Website";
  * every emailjs.send() will fail — surface that loudly in dev instead of
  * failing silently at submit time. See .env.example.
  */
-if (process.env.NODE_ENV === "development") {
-  const missing = [
-    ["NEXT_PUBLIC_EMAILJS_SERVICE_ID", SERVICE_ID],
-    ["NEXT_PUBLIC_EMAILJS_TEMPLATE_ID", TEMPLATE_ID],
-    ["NEXT_PUBLIC_EMAILJS_PUBLIC_KEY", PUBLIC_KEY],
-  ]
-    .filter(([, value]) => !value)
-    .map(([name]) => name);
-  if (missing.length > 0) {
-    console.error(
-      `[ContactForm] Missing EmailJS env vars: ${missing.join(", ")}. ` +
-        "Add them to .env.local (and to the deploy platform as BUILD-time " +
-        "env vars), then restart/redeploy — submissions will fail without them."
-    );
-  }
-}
+// if (process.env.NODE_ENV === "development") {
+//   const missing = [
+//     ["NEXT_PUBLIC_EMAILJS_SERVICE_ID", SERVICE_ID],
+//     ["NEXT_PUBLIC_EMAILJS_TEMPLATE_ID", TEMPLATE_ID],
+//     ["NEXT_PUBLIC_EMAILJS_PUBLIC_KEY", PUBLIC_KEY],
+//   ]
+//     .filter(([, value]) => !value)
+//     .map(([name]) => name);
+//   if (missing.length > 0) {
+//     console.error(
+//       `[ContactForm] Missing EmailJS env vars: ${missing.join(", ")}. ` +
+//         "Add them to .env.local (and to the deploy platform as BUILD-time " +
+//         "env vars), then restart/redeploy — submissions will fail without them."
+//     );
+//   }
+// }
 
-const WHATSAPP = "https://wa.me/919741689162";
+const WHATSAPP = "https://wa.me/9779741689162";
 
 type StepKey = "name" | "email" | "subject" | "message";
 
@@ -146,27 +148,34 @@ export default function ContactForm() {
   };
 
   const submit = async () => {
-    setStatus("sending");
-    try {
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name: WEBSITE_NAME,
-          name: values.name.trim(),
-          email: values.email.trim().toLowerCase(),
-          reply_to: values.email.trim().toLowerCase(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-          to_name: "Mandeep Acharya",
-        },
-        { publicKey: PUBLIC_KEY }
-      );
-      setStatus("success");
-    } catch {
-      setStatus("failed");
+  setStatus("sending");
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: values.name.trim(),
+        email: values.email.trim().toLowerCase(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Email sending failed");
     }
-  };
+
+    setStatus("success");
+  } catch (error) {
+    console.error("Contact form submission failed:", error);
+    setStatus("failed");
+  }
+};
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
